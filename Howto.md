@@ -4,11 +4,8 @@ This manual provides a comprehensive protocol for transforming static Skyrim obj
 
 ---
 
-## Phase 1: Foundations and Software Requirements
+## Phase 1: software requirements
 
-The transition from the legacy **HDT Physics Extension (HDT-PE)** to **HDT-SMP** marked a shift from the integrated Havok engine to the open-source **Bullet Physics** engine. Unlike Havok, which Bethesda restricted to basic environmental collisions, Bullet allows for complex, real-time deformation of cloth, hair, and soft bodies. **Faster HDT-SMP** further optimizes this by introducing multithreading and Advanced Vector Extensions (AVX), distributing the physics load across multiple CPU cores rather than bottlenecking a single thread.
-
-### Required Toolkit
 1.  **Blender (Version 3.6 or 4.0 recommended):** The primary 3D modeling environment.
 2.  **PyNIFly Plugin:** The modern standard for importing and exporting .NIF files directly in Blender without the bugs of older NifTools scripts.
 3.  **Outfit Studio:** Essential for "conforming" meshes to different body types and copying bone weights.
@@ -72,24 +69,7 @@ Once the NIF and XML are ready, they must be linked. Skyrim does not automatical
 
 ---
 
-## Phase 6: Performance Optimization
-
-Faster HDT-SMP provides advanced software-level optimizations to maintain fluidity in complex scenes.
-
-### CPU and Instruction Sets
-The FSMP plugin is compiled in different versions. Choose the one that matches your CPU's capabilities:
-*   **AVX2:** Standard for Intel Haswell/AMD Ryzen and newer. Provides a major performance boost.
-*   **AVX512:** Performance peak for modern high-end processors (Ryzen 7000/Intel Skylake-X).
-*   **CUDA:** Currently in development, it offloads collision math to the GPU. It is most effective on systems with many actors and a powerful NVIDIA card, but may be less stable than CPU-based simulation.
-
-### Culling and Distance Management
-Edit the global `configs.xml` to prevent wasting resources on distant NPCs:
-*   **`maxDistance`:** Reduce this value (recommended 2000–3000 units) to disable physics on NPCs far from the player.
-*   **`maxAngle`:** Limits simulation to objects within the player's Field of View (e.g., +/- 45 degrees).
-
----
-
-## Phase 7: Troubleshooting and Debugging
+## Phase 6: Troubleshooting and Debugging
 
 ### Common Visual Glitches
 *   **Melting/Stretching:** Occurs when a movement exceeds the internal speed limit. In the XML, increase `<hkparam name="maxLinearVelocity">` and `maxAngularVelocity` to **255**.

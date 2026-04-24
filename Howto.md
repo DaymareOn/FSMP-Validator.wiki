@@ -1,14 +1,10 @@
-### Engineering Skinned Mesh Physics: A Technical Manual for Faster HDT-SMP
+# Engineering Skinned Mesh Physics: A Technical Manual for Faster HDT-SMP
 
 This manual provides a comprehensive protocol for transforming static Skyrim objects into dynamically simulated assets using the **Faster HDT-SMP (FSMP)** framework. This guide emphasizes the balance between high-fidelity simulation and computational performance.
 
 ---
 
-### Phase 1: Foundations and Software Requirements
-
-The transition from the legacy **HDT Physics Extension (HDT-PE)** to **HDT-SMP** marked a shift from the integrated Havok engine to the open-source **Bullet Physics** engine. Unlike Havok, which Bethesda restricted to basic environmental collisions, Bullet allows for complex, real-time deformation of cloth, hair, and soft bodies. **Faster HDT-SMP** further optimizes this by introducing multithreading and Advanced Vector Extensions (AVX), distributing the physics load across multiple CPU cores rather than bottlenecking a single thread.
-
-#### Required Toolkit
+### Phase 1: software requirements
 
 1. **Blender (Version 3.6 or 4.0 recommended):** The primary 3D modeling environment.
 2. **PyNIFly Plugin:** The modern standard for importing and exporting .NIF files directly in Blender without the bugs of older NifTools scripts.
@@ -210,30 +206,6 @@ defaultBBPs.xml (fallback)          │
 
 ---
 
-### Phase 6: Performance Optimization
-
-Faster HDT-SMP provides advanced software-level optimizations to maintain fluidity in complex scenes.
-
-#### CPU and Instruction Sets
-
-The FSMP plugin is compiled in different versions. Choose the one that matches your CPU's capabilities:
-
-- **AVX2:** Standard for Intel Haswell/AMD Ryzen and newer. Provides a major performance boost.
-- **AVX512:** Performance peak for modern high-end processors (AMD Ryzen 7000 series, Intel Sapphire Rapids and newer).
-- **CUDA:** Currently in development, it offloads collision math to the GPU. It is most effective on systems with many actors and a powerful NVIDIA card, but may be less stable than CPU-based simulation.
-
-#### Culling and Distance Management
-
-Edit the global `configs.xml` to manage how many actors consume physics resources:
-
-- **`minCullingDistance`** (default: `500` units): The minimum distance from the camera below which a skeleton is *never* culled. Increase this value to force more nearby skeletons to remain active even when the maximum active skeleton count would otherwise cut them off.
-
-- **`autoAdjustMaxSkeletons`** (default: `false`) and **`maximumActiveSkeletons`** (default: `20`): Enable dynamic throttling of the active skeleton count to stay within a configurable performance budget. When `autoAdjustMaxSkeletons` is `true`, FSMP will automatically reduce the number of active skeletons to keep physics processing within the time allocated by `budgetMs` (default: `3.5` ms per frame).
-
-- **FOV-based culling** is handled automatically by FSMP (default angle: ±45°). It is not currently configurable through `configs.xml`.
-
----
-
 ### Phase 7: Troubleshooting and Debugging
 
 #### Common Visual Glitches
@@ -257,5 +229,3 @@ Use these commands to diagnose issues in real-time:
 - **`smp detail`:** Like `smp list`, but also prints each tracked armor addon and head part with their physics status and active collision meshes.
 
 - **`smp on` / `smp off`:** Enables or disables HDT-SMP physics globally at runtime.
-
-  > ⚠️ **Note:** There is no `smp timing` command in FSMP. This command existed in legacy HDT-SMP but was not carried over. For performance analysis, enable `autoAdjustMaxSkeletons` in `configs.xml` and set `logLevel` to `4` (debug) to observe per-frame physics processing times in the log file.

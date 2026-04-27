@@ -5,5 +5,5 @@ I will put here the few resources we have on modding SMP.
 Want to see the xsd in a web-base viewer? https://xsdviewer.com/
 
 To use the online version (always up to date), use this header in your XMLs:
-<system xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="FSMP-Validator"
+\<system xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="FSMP-Validator"
 xsi:schemaLocation="FSMP-Validator https://raw.githubusercontent.com/DaymareOn/FSMP-Validator/main/skse/plugins/hdtSkinnedMeshConfigs/hdtSMP64.xsd">

@@ -2,6 +2,10 @@ Welcome to the FSMP-Validator wiki!
 
 I will put here the few resources we have on modding SMP.
 
+In VS Code, install the following extensions:
+- https://marketplace.visualstudio.com/items?itemName=redhat.vscode-xml
+- https://marketplace.visualstudio.com/items?itemName=datho7561.vscode-lemminx-schematron
+
 Want to see the xsd in a web-base viewer? https://xsdviewer.com/
 
 To use the online version (always up to date), use this header in your XMLs:

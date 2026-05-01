@@ -6,6 +6,14 @@ In VS Code, install the following extensions:
 - https://marketplace.visualstudio.com/items?itemName=redhat.vscode-xml
 - https://marketplace.visualstudio.com/items?itemName=datho7561.vscode-lemminx-schematron
 
+The Schematron extension needs to enable java 17+ in VS Code:
+Ctrl-Maj-P, Open User Settings (JSON), and add this:
+
+>     {
+>     "xml.server.preferBinary": false,
+>     "xml.java.home": "/usr/lib/jvm/java-17-openjdk-amd64"
+>     }
+
 Want to see the xsd in a web-base viewer? https://xsdviewer.com/
 
 To use the online version (always up to date), use this header in your XMLs:

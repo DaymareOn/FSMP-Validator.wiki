@@ -9,7 +9,7 @@ Ctrl-Maj-P, Open User Settings (JSON), and add this:
 Under windows:
 >     {
 >     "xml.server.preferBinary": false,
->     "xml.java.home": ""
+>     "xml.java.home": "E:\\Program Files\\Java\\jdk-17.0.5"
 >     }
 
 Under linux:

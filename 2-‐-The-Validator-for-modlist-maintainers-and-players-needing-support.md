@@ -4,5 +4,7 @@ You can launch its generation through the console too with this command: 'smp va
 
 This report looks at all your nifs, all your physics xml files, and provides warnings and errors.
 
+If you need help, provide this report with the hdtSMP64.log.
+
 It's automatically generated depending on the XSD (XML Schema Definition) and .sch (Schematron) files provided with FSMP.
 You can enrich the report just by enriching these files.

@@ -1,7 +1,7 @@
 This is for mod authors!
 
 If you are a player needing support, or a modlist maintainer, you will be better served by the validator included in FSMP:
-'smp validator' in the console will produce a full report that you can find in your logs folder (from 3.1.0).
+'smp validator' in the console will produce a full report that you can find in your logs folder (from a version later than 3.0.4).
 
 # Requirements
 You need an editor.

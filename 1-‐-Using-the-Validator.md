@@ -1,4 +1,14 @@
+This is for mod authors!
+
+If you are a player needing support, or a modlist maintainer, you will be better served by the validator included in FSMP:
+'smp validator' in the console wil produce a full report that you can find in your logs folder.
+
 # Requirements
+You need an editor.
+- Notepad++ allows to validate by using the xsd file (XML Schema Definition),
+- VS Code adds to this the ability to use the sch file (Schematron), which provides smarter constraints.
+
+
 In VS Code, install the following extensions:
 - https://marketplace.visualstudio.com/items?itemName=redhat.vscode-xml
 - https://marketplace.visualstudio.com/items?itemName=datho7561.vscode-lemminx-schematron
@@ -27,5 +37,5 @@ To use the online version (always up to date), use this header in your XMLs:
 
 Now, you'll have information, advices, errors warnings while you edit your xml.
 
-# Just exploring the xsd without all that?
+# Just exploring the xsd (XML Schema Definition) without all that?
 This is a web-base viewer: https://xsdviewer.com/

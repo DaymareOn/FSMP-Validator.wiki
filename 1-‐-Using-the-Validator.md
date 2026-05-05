@@ -4,7 +4,7 @@ In VS Code, install the following extensions:
 - https://marketplace.visualstudio.com/items?itemName=datho7561.vscode-lemminx-schematron
 
 The Schematron extension needs to enable java 17+ in VS Code. Make sure java is installed, and then in VS Code:
-Ctrl-Maj-P, Open User Settings (JSON), and add this:
+Ctrl-Shift-P, Open User Settings (JSON), and add this:
 
 Under windows:
 >     {

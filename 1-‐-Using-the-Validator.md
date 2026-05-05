@@ -21,12 +21,16 @@ Under windows:
 >     "xml.server.preferBinary": false,
 >     "xml.java.home": "C:\\Users\\david\\Downloads\\openjdk-26.0.1_windows-x64_bin\\jdk-26.0.1"
 >     }
+This is an example with my path.
+To install: https://download.java.net/java/GA/jdk26.0.1/458fda22e4c54d5ba572ab8d2b22eb83/8/GPL/openjdk-26.0.1_windows-x64_bin.zip
+
 
 Under linux:
 >     {
 >     "xml.server.preferBinary": false,
 >     "xml.java.home": "/usr/lib/jvm/java-17-openjdk-amd64"
 >     }
+This is an example with my path.
 
 # Using it
 

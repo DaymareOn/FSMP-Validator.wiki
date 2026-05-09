@@ -1,3 +1,5 @@
+Available from 3.0.5
+
 When starting Skyrim, a report hdtSMP64_validation_date_time.log is generated in the same folder as your skse.log.
 
 You can launch its generation through the console too with this command: 'smp validate'.

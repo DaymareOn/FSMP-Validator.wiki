@@ -1,4 +1,4 @@
-Springs are passive — they only react. A motor is an active little engine you can use to drive a bone, calm a stubborn wobble, or hold a pose. These are FSMP 2.x features.
+Springs are passive — they only react. A motor is an active little engine you can use to drive a bone, calm a stubborn wobble, or hold it in place. These are FSMP 2.x features.
 
 # An engine, not a rubber band
 
@@ -19,7 +19,7 @@ A motor can be a rigid robot arm or a gentle assist. Two softness dials (CFM and
 
 # When to reach for them
 
-Use a motor to kill a jitter a spring can't settle; use a servo to gently return a bone to a pose. If a plain spring already does the job, skip motors — they're an extra tool, not a default.
+Use a motor to kill a jitter a spring can't settle; use a servo to gently return a bone to a set angle. If a plain spring already does the job, skip motors — they're an extra tool, not a default.
 
 # See also
 

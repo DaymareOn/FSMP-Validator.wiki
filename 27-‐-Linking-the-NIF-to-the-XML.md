@@ -49,11 +49,19 @@ Each collision shape is matched by name to a mesh *inside your NIF*. No match �
 
 # 6. Bones you didn't write get made for you
 
-FSMP reads which bones your mesh is weighted to. Any it finds that you didn't describe in the XML, it creates automatically as simple anchors — so you only have to write the bones whose behaviour you want to change.
+FSMP brings bones into existence on its own — from your mesh's skin weights, or from any constraint or filter that names them — so you usually only declare the ones whose behaviour you want to change. Two things to know:
+
+- **A bone is created the first time *anything* references it** — a shape's skin weights, a constraint's `bodyA`/`bodyB`, a collision filter, or an explicit `<bone>` — by matching the name to a node in the skeleton. You rarely need to declare a bone just to make it exist.
+- **But an auto-created bone isn't automatically an anchor.** Whatever creates it first stamps it with the **unnamed `<bone-default>`** active at that line in the file. Out of the box that's mass 0 (a kinematic anchor), but if you've already raised the default mass for your moving bones, the bone is born *dynamic*. To pin a static anchor: declare it with `<mass>0</mass>` (an explicit `<bone>` always uses its own values, wherever it appears), or keep mass 0 as the active default when it's first created — e.g. place a body/collision shape or the anchor `<bone>`s near the top, before you raise the default mass.
 
 <details><summary>Exact terms</summary>
 
-When processing a shape, FSMP reads the mesh's `NiSkinData` and `NiSkinPartition` for vertex positions and per-vertex bone weights. Any bone referenced there but not declared in the XML is auto-created with defaults (kinematic, no collision shape).
+Which bones exist comes from the **NIF**, their physics from the **XML**. A bone with no `<bone>` of its own is created by the first reference that names it — each looks the name up in the skeleton (functions in `hdtSkyrimSystem.cpp`):
+- a shape's skin data — `generateMeshBody`, over `NiSkinData` / `skinInstance->bones`;
+- a constraint's `bodyA`/`bodyB` — `findBones` → `createBoneFromNodeName`;
+- a `can`/`no-collide-with-bone` filter — `getOrCreateBone`.
+
+All three build it from `getBoneTemplate("")` — the **unnamed** `<bone-default>`, never a named template (these references carry no template name). Mass chain: a `BoneTemplate` defaults to mass 0; an unnamed `<bone-default>` reads `<mass>` and overwrites `m_boneTemplates[""]` in document order; the bone is then kinematic only if that mass is 0 (the `SkyrimBone` constructor, in `hdtSkyrimBone.cpp`, sets the kinematic flag from the mass). So whichever reference comes first fixes the mass to the unnamed default in effect then. An explicit `<bone>` instead reads its own `<mass>`, pinning it regardless of order.
 </details>
 
 # 7. Joining bones with constraints

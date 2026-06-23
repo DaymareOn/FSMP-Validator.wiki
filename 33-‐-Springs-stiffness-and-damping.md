@@ -2,7 +2,7 @@ Springs are what make hair, cloth and bodies jiggle and settle. They're the sing
 
 # A rubber band and a pot of honey
 
-Picture each spring as a **rubber band** pulling a bone back toward its rest pose, fighting a **pot of honey** that slows the bone down. Turn the rubber band up (`stiffness`) for snappier, bouncier motion; turn the honey up (`damping`) for slower, calmer motion that settles sooner. The rest pose is the **equilibrium**.
+Picture each spring as a **rubber band** pulling a bone back toward its resting position, fighting a **pot of honey** that slows the bone down. Turn the rubber band up (`stiffness`) for snappier, bouncier motion; turn the honey up (`damping`) for slower, calmer motion that settles sooner. That resting position is the **equilibrium**.
 
 # Picking a stiffness
 
@@ -30,7 +30,7 @@ You don't have to guess. Decide how many times per second you want it to wobble,
 
 # Softer near home, firmer at the edges (non-Hookean)
 
-A normal spring pulls equally hard everywhere. The non-Hookean settings let stiffness or damping *change* as the bone moves away from rest — e.g. loose around the resting pose for natural sway, then firmer near the limit so it doesn't overshoot.
+A normal spring pulls equally hard everywhere. The non-Hookean settings let stiffness or damping *change* as the bone moves away from rest — e.g. loose around the resting position for natural sway, then firmer near the limit so it doesn't overshoot.
 
 <details><summary>Exact terms</summary>
 

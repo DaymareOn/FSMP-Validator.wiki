@@ -47,7 +47,7 @@ Two reasons. **(1)** Things only bounce if they hit *fast enough* — a slow squ
 <details><summary>Exact terms</summary>
 
 * `restitution`: per-bone, on the `btRigidBody`. Combined multiplicatively at contact time.
-* `penetration` (per-triangle-shape; deprecated alias `prenetration`): scales the allowed penetration depth. `penetration × margin` extends how far past the triangle plane a vertex may sit and still count as a (soft) contact. 1 = natural depth; negative inverts the response direction.
+* `penetration` (per-triangle-shape; deprecated alias `prenetration`): scales the allowed penetration depth. `penetration × margin` extends how far past the triangle plane a vertex may be and still count as a (soft) contact. 1 = natural depth; negative inverts the response direction.
 * `margin` (per-vertex/per-triangle-shape) and `margin-multiplier` (per-bone): effective radius ≈ `vertexMarginMultiplier × shapeMargin`, then scaled by the bone's `margin-multiplier`. Drives both when a contact triggers and the AABB size.
 * `weight-threshold` (per-bone, inside a per-vertex/per-triangle-shape): a contact's effect on a bone is skipped when that bone's vertex/triangle weight ≤ the threshold. Also gates the "flexible" weight that scales the push.
 * `friction` / `rollingFriction`: per-bone `btRigidBody` properties, combined multiplicatively.

@@ -15,7 +15,7 @@ You can talk to the physics engine straight from the in-game console — reload 
 
 # Common glitches
 
-- **Melting / stretching into the floor** — usually unweighted vertices (see [Rigging for physics](25-‐-Rigging-for-physics)). If the weights are fine, the simulation may be unstable.
+- **Melting / stretching into the floor** — usually unweighted vertices or a missing anchor bone (see [Rigging for physics](25-‐-Rigging-for-physics)). If the weights are fine, the simulation may be unstable.
 - **Invisible meshes** — often a DLL built for the wrong Skyrim version (SE vs AE).
 - **Jumping / flapping** — usually damping too low or constraints too loose.
 

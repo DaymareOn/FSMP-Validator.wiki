@@ -1,7 +1,7 @@
 This is for mod authors!
 
 If you are a player needing support, or a modlist maintainer, you will be better served by the validator included in FSMP:
-`smp report` in the console will produce a full report that you can find in your logs folder — see [Validating your mods with smp report](https://github.com/DaymareOn/hdtSMP64/wiki/11-%E2%80%90-Validating-your-mods-with-smp-report).
+`smp report` in the console will produce a report (errors only by default; use `smp report warnings` for the full report including warnings and info) that you can find in your logs folder — see [Validating your mods with smp report](https://github.com/DaymareOn/hdtSMP64/wiki/11-%E2%80%90-Validating-your-mods-with-smp-report).
 
 # Requirements
 You need an editor.

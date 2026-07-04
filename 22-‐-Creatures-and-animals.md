@@ -1,0 +1,87 @@
+# Creatures and animals
+
+Since FSMP 3.5.0, SMP physics is no longer humanoid-only: creatures and animals (wolves, dogs,
+horses, dragons, werewolves, custom races…) can carry SMP outfits and jiggle. The physics-XML
+format is exactly the one you already use for armor — nothing new to learn there. What changed is
+**how the physics reaches a creature**, and this page covers that.
+
+> **Turn it on first.** Creature physics is **off by default**. Enable it in the FSMP configuration
+> menu → *Simplification* → *Creatures & animals* → **Enable creature & animal physics** (or set
+> `enableCreaturePhysics` to `true` in `configs.json`). Humanoids are unaffected by this setting.
+
+## The three ways to give a creature physics
+
+All three use the same `<system>` XML; they differ only in how FSMP is told to apply it.
+
+1. **Equippable armor addon** — identical to humanoid armor. Equip an SMP armor addon on the
+   creature and it works with no special handling. Use this when your content is an equippable item
+   (a saddle, a barding, a collar).
+
+2. **Baked into the mesh** *(recommended for body-integral outfits — conflict-free)* — add an
+   `HDT Skinned Mesh Physics Object` `NiStringExtraData` (its string value = the path to your XML)
+   to a node in the creature's body or skeleton NIF. When the creature loads, FSMP scans it and
+   applies the physics — no armor slot, no equip. Because the tag lives on your mesh, it never
+   conflicts with other mods. See [Linking the NIF to the XML](27-‐-Linking-the-NIF-to-the-XML)
+   for how to add the extra-data block; it is the same block used for armor.
+
+3. **Per-race default** — add a `<creature>` entry to `defaultBBPs.xml`, keyed on the race's
+   skeleton NIF path:
+
+   ```xml
+   <creature skeleton="Actors\Canine\Character Assets\skeleton.nif"
+             file="SKSE\Plugins\hdtSkinnedMeshConfigs\MyCreature.xml"/>
+   ```
+
+   FSMP applies the file to any actor of that race that has no embedded-tag outfit and nothing
+   equipped. This needs no mesh editing, which makes it the fastest way to physics-enable a whole
+   vanilla race — but see the conflict caveat below.
+
+## Bone-only physics: tails, ears, wings without touching a mesh
+
+You do **not** need a mesh shape (`<per-vertex-shape>` / `<per-triangle-shape>`) to move a
+creature. A system made only of `<bone>` definitions and constraints is valid: SMP simulates those
+bones and writes their transforms back to the skeleton every frame, and the creature's existing
+(vanilla) mesh — already skinned to those bones — simply follows. This is the easiest way to add a
+floppy tail, ear, or wing to a standard creature without editing any mesh:
+
+- Declare the **anchor** bone (the one that stays put, e.g. the pelvis or a spine bone) **before**
+  any `<bone-default>`, so it inherits the built-in default template (mass 0 → kinematic).
+- Declare the **dynamic** segment bones **after** a `<bone-default>` that gives them mass.
+- Chain them with constraints (each segment to the previous one; the first to the anchor).
+
+The shipped example is exactly this: a canine tail. See
+[the `creature-wolf-tail` example mod](https://github.com/DaymareOn/FSMP-Validator/tree/master/examples/creature-wolf-tail).
+
+## Finding the names you need
+
+Creature skeletons vary a lot between mods, so **do not guess** — read the real names:
+
+- **Bone names** (for `<bone>` / `bodyA` / `bodyB`): target the creature in the console and run
+  `smp dumptree`. It lists every node; find the tail/ear/wing chain there.
+- **The race skeleton path** (for a `<creature skeleton="…">` key): this comes from the *race
+  record*, not the mesh, so `dumptree` does not show it. Instead set the FSMP log level to Debug
+  and look for the line:
+
+  ```
+  creature physics: race 0001320A skeleton model 'Actors\Canine\Character Assets Wolf\skeleton.nif'
+  ```
+
+  Copy that path verbatim into your `<creature>` entry. Note that setups differ: vanilla shares
+  `Actors\Canine\Character Assets\skeleton.nif` across wolves and dogs, while XPMSSE-style skeletons
+  split them into `…Character Assets Wolf\skeleton.nif` and `…Character Assets Dog\skeleton.nif`.
+  List every variant you want to cover.
+
+## Caveats
+
+- **`defaultBBPs.xml` is single-file** — only the highest-priority `defaultBBPs.xml` in the virtual
+  file system is read. If you ship a per-race default, either ship it as its own file *and* tell
+  users it must win, or (better) tell them to **merge** the `<creature>` line into their existing
+  `defaultBBPs.xml`. Overriding a body mod's `defaultBBPs.xml` would drop its humanoid mappings. The
+  baked-tag method (option 2) has no such conflict.
+- **Content is required.** The engine makes creature physics *possible*; a vanilla wolf has no
+  jiggle bones by itself. A visible result needs either a skeleton with extra bones, or (as with the
+  tail example) driving existing animation bones with physics.
+- **Performance.** Creatures often travel in packs. Every active creature sim costs frame time; the
+  usual FSMP culling (distance, screen-size, max-active) applies, but keep creature outfits modest.
+- **Takes effect as creatures load.** Toggling the feature on mid-game affects creatures that load
+  afterwards, not ones already streamed in.

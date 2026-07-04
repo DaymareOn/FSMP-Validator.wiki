@@ -14,6 +14,7 @@
 - [XML examples](29-‐-XML-examples)
 - [Linking the NIF to the XML](27-‐-Linking-the-NIF-to-the-XML)
 - [About NPC head parts](21-‐-About-NPC-head-parts)
+- [Creatures and animals](22-‐-Creatures-and-animals)
 - [Troubleshooting](28-‐-Troubleshooting)
 
 **How the runtime works**

@@ -1,6 +1,8 @@
 # Creatures and animals
 
-Since FSMP 3.5.0, SMP physics is no longer humanoid-only: creatures and animals (wolves, dogs,
+> ⚠️ **Unreleased — planned for FSMP 4.1.0.** This documents an upcoming feature; it isn't in a released FSMP build yet.
+
+As of FSMP 4.1.0, SMP physics is no longer humanoid-only: creatures and animals (wolves, dogs,
 horses, dragons, werewolves, custom races…) can carry SMP outfits and jiggle. The physics-XML
 format is exactly the one you already use for armor — nothing new to learn there. What changed is
 **how the physics reaches a creature**, and this page covers that.

@@ -10,7 +10,7 @@
 - [The 4-bone limit & weight painting](20-‐-4-bones-limitation-and-weight-painting)
 - [Rigging for physics](25-‐-Rigging-for-physics)
 - [Writing the XML: a worked example](26-‐-Writing-the-XML-a-worked-example)
-- [Patterns: reusable macros](40-‐-Patterns-reusable-constraint-macros) *(Unreleased — 4.0.0)*
+- [Patterns: reusable macros](40-‐-Patterns-reusable-constraint-macros)
 - [XML examples](29-‐-XML-examples)
 - [Linking the NIF to the XML](27-‐-Linking-the-NIF-to-the-XML)
 - [About NPC head parts](21-‐-About-NPC-head-parts)

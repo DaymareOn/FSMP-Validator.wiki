@@ -17,7 +17,8 @@ A step-by-step path from a static mesh to a working SMP asset:
 7. [XML examples](29-‐-XML-examples) — copy-paste snippets: spring, ConeTwist, servo, StiffSpring.
 8. [Linking the NIF to the XML](27-‐-Linking-the-NIF-to-the-XML) — how FSMP finds and binds your physics.
 9. [About NPC head parts](21-‐-About-NPC-head-parts) — the head-part special case.
-10. [Troubleshooting](28-‐-Troubleshooting) — console commands and common glitches. *(glitch tips WIP)*
+10. [Creatures and animals](22-‐-Creatures-and-animals) — physics for creatures and animals: outfits, plus bone-only tails, ears, and wings. *(Unreleased — 4.1.0)*
+11. [Troubleshooting](28-‐-Troubleshooting) — console commands and common glitches. *(glitch tips WIP)*
 
 ## The runtime, explained for modders
 

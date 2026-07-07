@@ -8,7 +8,7 @@ format is exactly the one you already use for armor — nothing new to learn the
 **how the physics reaches a creature**, and this page covers that.
 
 > **Turn it on first.** Creature physics is **off by default**. Enable it in the FSMP configuration
-> menu → *Simplification* → *Creatures & animals* → **Enable creature & animal physics** (or set
+> menu → *Experimental* → *Creatures & animals* → **Enable creature & animal physics** (or set
 > `enableCreaturePhysics` to `true` in `configs.json`). Humanoids are unaffected by this setting.
 
 ## The three ways to give a creature physics
@@ -36,7 +36,13 @@ All three use the same `<system>` XML; they differ only in how FSMP is told to a
 
    FSMP applies the file to any actor of that race that has no embedded-tag outfit and nothing
    equipped. This needs no mesh editing, which makes it the fastest way to physics-enable a whole
-   vanilla race — but see the conflict caveat below.
+   vanilla race.
+
+   **Ship it in the `defaultBBPs/` folder, not as `defaultBBPs.xml`.** Since FSMP 4.1.0, put your
+   entries in their own file under `SKSE\Plugins\hdtSkinnedMeshConfigs\defaultBBPs\` (for example
+   `defaultBBPs\MyCreatureMod.xml`, same `<default-bbps>` root). FSMP reads every file there in
+   addition to the single `defaultBBPs.xml`, so your file coexists with everyone else's instead of
+   fighting over the one shared file. See the caveat below.
 
 ## Bone-only physics: tails, ears, wings without touching a mesh
 
@@ -75,11 +81,15 @@ Creature skeletons vary a lot between mods, so **do not guess** — read the rea
 
 ## Caveats
 
-- **`defaultBBPs.xml` is single-file** — only the highest-priority `defaultBBPs.xml` in the virtual
-  file system is read. If you ship a per-race default, either ship it as its own file *and* tell
-  users it must win, or (better) tell them to **merge** the `<creature>` line into their existing
-  `defaultBBPs.xml`. Overriding a body mod's `defaultBBPs.xml` would drop its humanoid mappings. The
-  baked-tag method (option 2) has no such conflict.
+- **The single `defaultBBPs.xml` is one-winner** — only the highest-priority `defaultBBPs.xml` in the
+  virtual file system is read, so two mods that each ship one overwrite each other. **Use the
+  `defaultBBPs/` folder** (FSMP 4.1.0+): a file you drop there is read alongside everyone else's with
+  no clash, so you never have to overwrite or ask users to merge. Precedence: the single
+  `defaultBBPs.xml` stays authoritative and the folder only adds mappings it does not already define;
+  among folder files the alphabetically-earlier name wins (prefix `00-` to raise a file's priority).
+  On an older FSMP without the folder, fall back to merging your `<creature>` line into the user's
+  `defaultBBPs.xml` — overwriting a body mod's file would drop its humanoid mappings. The baked-tag
+  method (option 2) has no such conflict at all.
 - **Content is required.** The engine makes creature physics *possible*; a vanilla wolf has no
   jiggle bones by itself. A visible result needs either a skeleton with extra bones, or (as with the
   tail example) driving existing animation bones with physics.

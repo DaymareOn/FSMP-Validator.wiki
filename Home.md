@@ -13,7 +13,7 @@ A step-by-step path from a static mesh to a working SMP asset:
 3. [The 4-bone limit and weight painting](20-‐-4-bones-limitation-and-weight-painting) — how weights decide which bones move the skin.
 4. [Rigging for physics](25-‐-Rigging-for-physics) — anchors, movers, and the unweighted-vertex trap.
 5. [Writing the XML — a worked example](26-‐-Writing-the-XML-a-worked-example) — a minimal file, with links into the runtime reference.
-6. [Patterns — reusable macros](40-‐-Patterns-reusable-constraint-macros) — describe a cluster of bones and constraints once, then drop it in with one tag. *(Unreleased — 4.0.0)*
+6. [Patterns — reusable macros](40-‐-Patterns-reusable-constraint-macros) — describe a cluster of bones and constraints once, then drop it in with one tag.
 7. [XML examples](29-‐-XML-examples) — copy-paste snippets: spring, ConeTwist, servo, StiffSpring.
 8. [Linking the NIF to the XML](27-‐-Linking-the-NIF-to-the-XML) — how FSMP finds and binds your physics.
 9. [About NPC head parts](21-‐-About-NPC-head-parts) — the head-part special case.

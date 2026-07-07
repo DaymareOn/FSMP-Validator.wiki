@@ -153,4 +153,4 @@ If two published files define the same full name, the one loaded later wins (fil
 
 Patterns are part of the schema, so an editor wired up as in [Validator for mod authors](10-‐-Validator-for-mod-authors) accepts `<pattern>` / `<pattern-default>` and won't flag them — as long as you're on the schema version that ships them (`hdtSMP64.xsd` 2.2.0 or later). The body of a pattern isn't checked element-by-element (it's a template full of `${...}`); FSMP checks the *expanded* result strictly, and `smp report` is the final word.
 
-A complete, runnable cape + tissue example lives in the FSMP source at `docs/examples/patterns_cape_tissue.xml`.
+A complete, runnable cape + tissue example lives in the FSMP source at `docs/examples/patterns_cape_tissue.xml`. For an installable one, see **[Crossed Cloak — FSMP Pattern Example](https://www.nexusmods.com/skyrimspecialedition/mods/184560)** on Nexus: it rebuilds a Cloaks of Skyrim cloak from a shared pattern library — one `<pattern>` tag expands into 18 bones and 25 constraints — and doubles as a working example of publishing a pattern in the `patterns/` folder.
